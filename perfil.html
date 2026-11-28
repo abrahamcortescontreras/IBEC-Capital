@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="t_profile">Perfil de inversionista y simulador · IBEC Capital</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="paper">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="IBEC Capital"><img src="assets/logo/ibec-vela-horizontal-blanco.svg" alt="IBEC Capital"></a>
+    <button class="menu-btn" aria-label="Menú" aria-expanded="false">≡</button>
+    <nav class="nav">
+      <a href="index.html#nosotros" data-i18n="nav_about">Nosotros</a>
+      <a href="index.html#metodologia" data-i18n="nav_method">Metodología</a>
+      <a href="index.html#soluciones" data-i18n="nav_solutions">Soluciones</a>
+      <a href="index.html#oficinas" data-i18n="nav_offices">Oficinas</a>
+      <a href="index.html#zona-financiera">Zona Financiera</a>
+      <span class="langs" role="group" aria-label="Idioma · Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></span>
+      <a class="btn btn-blue btn-sm" href="perfil.html" data-i18n="nav_profile">Perfil de inversionista</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hero-small">
+  <div class="bg" style="background-image:url('assets/img/cdmx-reforma-dia.jpg');background-position:center 70%"></div>
+  <div class="wrap">
+    <p class="kicker">IBEC Capital · Abraham Cortes</p>
+    <h1 data-i18n="pf_h">Descubre tu perfil de inversionista y simula tu portafolio</h1>
+    <p data-i18n="pf_p">Responde 12 preguntas e indica cuánto quieres invertir y por cuánto tiempo. Verás un portafolio ilustrativo con los cuatro tipos de fondos de GBM y un escenario de crecimiento basado en supuestos.</p>
+  </div>
+</section>
+
+<main style="padding:60px 0 100px">
+  <div class="wrap">
+
+    <div class="panel" id="step-datos">
+      <p class="kicker" data-i18n="st_1">Paso 1 de 3</p>
+      <h2 data-i18n="d_h">Tus datos</h2>
+      <p class="muted" style="margin-bottom:26px;font-size:14px" data-i18n="d_note">Tus respuestas se procesan solo en tu navegador. Este sitio no envía ni guarda tu información.</p>
+      <div class="row-2">
+        <div class="field"><label for="nombre" data-i18n="l_nombre">Nombre(s)</label><input type="text" id="nombre" autocomplete="given-name"></div>
+        <div class="field"><label for="apellido" data-i18n="l_apellido">Apellido(s)</label><input type="text" id="apellido" autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label for="correo" data-i18n="l_correo">Correo electrónico</label><input type="email" id="correo" autocomplete="email" placeholder="nombre@correo.com"></div>
+      <label class="check"><input type="checkbox" id="consent"> <span data-i18n="consent1">He leído el <a href="#privacidad" style="text-decoration:underline">Aviso de Privacidad</a> y otorgo mi consentimiento expreso para el tratamiento de mis datos personales y patrimoniales (respuestas del test, monto y horizonte) para generar mi perfil y proyección.</span></label>
+      <label class="check"><input type="checkbox" id="contacto"> <span data-i18n="consent2">Opcional: acepto que Abraham Cortes me contacte para dar seguimiento y compartirme orientación adicional.</span></label>
+      <p class="err" id="err-datos"></p>
+      <div class="q-nav"><span></span><button class="btn btn-blue arrow" id="go-test" data-i18n="go_test">Comenzar el test</button></div>
+    </div>
+
+    <div class="panel hidden" id="step-test">
+      <p class="kicker"><span data-i18n="st_2">Paso 2 de 3 · </span><span id="q-count"></span></p>
+      <div class="progress"><span id="q-bar"></span></div>
+      <div class="q" id="q-box"></div>
+      <p class="err" id="err-test"></p>
+      <div class="q-nav">
+        <button class="btn btn-line" id="q-prev" data-i18n="q_prev">Anterior</button>
+        <button class="btn btn-blue arrow" id="q-next"></button>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="step-result">
+      <p class="kicker" data-i18n="st_3">Paso 3 de 3</p>
+      <h2 id="r-title"></h2>
+      <div class="profile-badge">
+        <img src="assets/logo/favicon.svg" alt="" style="width:56px">
+        <div class="meter">
+          <b id="r-profile" style="font-size:22px"></b>
+          <p id="r-desc" style="font-size:13px;color:#D4D4D8"></p>
+          <div class="meter-track"><span id="r-dot" style="left:50%"></span></div>
+          <div class="meter-labels" data-i18n="m_labels"><span>Conservador</span><span>Moderado</span><span>Balanceado</span><span>Crecimiento</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:20px" data-i18n="sim_h">Tu simulador</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:16px" data-i18n="sim_p">Con tu perfil listo, define el monto y el plazo de tu inversión.</p>
+      <div class="row-2">
+        <div class="field"><label for="monto" data-i18n="l_monto">Monto a invertir (MXN)</label><input type="number" id="monto" min="300000" step="10000" value="500000"></div>
+        <div class="field"><label for="anios" data-i18n="l_anios">Horizonte en años (máximo 90)</label><input type="number" id="anios" min="1" max="90" step="1" value="10"></div>
+      </div>
+      <p class="err" id="err-sim"></p>
+
+      <div id="sim-out">
+        <h3 style="font-size:20px;margin-top:20px" data-i18n="port_h">Portafolio propuesto con fondos GBM</h3>
+        <p class="muted" style="font-size:13px" id="r-modalidad"></p>
+        <div class="alloc" id="alloc-bar"></div>
+        <table class="t" id="alloc-table"></table>
+        <p class="fine muted" style="margin-top:10px" data-i18n="port_note">El riesgo mostrado es relativo entre los cuatro tipos de fondo; los niveles oficiales de cada fondo, sus prospectos y su documentación están en <a href="https://gbm.com/soluciones-de-inversion/fondos/" target="_blank" rel="noopener">los fondos de GBM</a>. Para análisis de mercado visita <a href="https://gbm.com/media/the-idea/" target="_blank" rel="noopener">The Idea GBM</a>.</p>
+
+        <h3 style="font-size:20px;margin-top:36px" data-i18n="proj_h">Crecimiento proyectado (escenarios ilustrativos)</h3>
+        <p class="muted" style="font-size:13px" data-i18n="proj_p">En pesos de hoy, sin aportaciones adicionales. Las tasas son supuestos de trabajo, no rendimientos esperados ni prometidos.</p>
+        <svg class="chart" id="chart" viewBox="0 0 760 320" role="img" aria-label="Escenarios ilustrativos"></svg>
+        <div class="legend" data-i18n="legend"><span><i style="background:#A1A1AA"></i>Supuesto bajo</span><span><i style="background:var(--blue)"></i>Supuesto central</span><span><i style="background:#0B0B0B"></i>Supuesto alto</span><span><i style="background:#E4E4E7"></i>Monto inicial</span></div>
+        <table class="t" id="proj-table" style="margin-top:18px"></table>
+      </div>
+
+      <div class="note" data-i18n="note_box">
+        <b>IBEC Capital, Abraham Cortes</b><br>
+        Contenido educativo; no constituye asesoría de inversión ni oferta de valores. El perfil final se confirma con un perfilamiento formal y la firma del contrato. Los rendimientos pasados no garantizan rendimientos futuros. Las proyecciones son supuestos ilustrativos: el valor de un portafolio puede subir o bajar y podrías recibir menos de lo invertido. Sitio elaborado por IBEC Capital; no es un sitio oficial de GBM.
+      </div>
+      <div class="q-nav">
+        <button class="btn btn-line" id="restart" data-i18n="restart">Repetir el test</button>
+        <a class="btn btn-blue arrow" id="mail-btn" href="mailto:abrahamcortescontreras@gmail.com" data-i18n="mail_btn">Agendar una conversación</a>
+      </div>
+    </div>
+
+    <div class="privacy" id="privacidad" style="margin-top:70px">
+      <h2 style="font-size:24px;margin-bottom:14px" data-i18n="pv_h">Aviso de Privacidad</h2>
+      <div data-i18n="pv">
+        <p><b>Responsable:</b> Abraham Eliel Cortes Contreras (IBEC Capital). Domicilio: [COMPLETAR]. Contacto: abrahamcortescontreras@gmail.com.</p>
+        <p><b>Datos que recabamos:</b> nombre, apellido, correo electrónico, respuestas del test de perfil, monto y horizonte de inversión (datos patrimoniales).</p>
+        <p><b>Finalidades:</b> generar tu perfil y proyección, enviarte tus resultados y, solo si lo aceptas, contactarte para dar seguimiento y compartir orientación.</p>
+        <p><b>Transferencias:</b> no vendemos ni compartimos tus datos. Pueden almacenarse con un proveedor de formularios o bases de datos que actúa por nuestra cuenta como encargado.</p>
+        <p><b>Derechos:</b> puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición, o revocar tu consentimiento, escribiendo al correo de contacto. Responderemos en los plazos que marca la ley.</p>
+        <p class="fine muted">Última actualización: [COMPLETAR FECHA]. Texto base; revísalo con un abogado antes de publicarlo.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><a class="logo" href="index.html"><img src="assets/logo/ibec-vela-apilado-blanco.svg" alt="IBEC Capital"></a></div>
+      <div><h4>IBEC Capital</h4><ul><li><a href="index.html" data-i18n="nav_home">Inicio</a></li><li><a href="index.html#soluciones" data-i18n="nav_solutions">Soluciones</a></li><li><a href="#privacidad" data-i18n="ft_privacy">Aviso de privacidad</a></li></ul></div>
+      <div><h4 data-i18n="ft_links">Enlaces</h4><ul>
+        <li><a href="https://www.linkedin.com/in/abraham-cortes-" target="_blank" rel="noopener">LinkedIn Abraham Cortes</a></li>
+        <li><a href="https://www.instagram.com/_zona_financiera_/" target="_blank" rel="noopener">Instagram @_zona_financiera_</a></li>
+        <li><a href="https://www.instagram.com/gbmplus_/" target="_blank" rel="noopener">Instagram @gbmplus_</a></li>
+        <li><a href="https://gbm.com/soluciones-de-inversion/fondos/" target="_blank" rel="noopener" data-i18n="ft_funds">Fondos GBM</a></li>
+        <li><a href="https://gbm.com/media/the-idea/" target="_blank" rel="noopener">The Idea GBM</a></li></ul></div>
+    </div>
+    <div class="legal fine" data-i18n="legal_short"><p>Simulación ilustrativa, no nominativa. IBEC Capital es una oficina simulada, elaborada como proyecto académico de Universidad GBM. Este sitio no es un sitio oficial de GBM. Productos de inversión ofrecidos por Grupo Bursátil Mexicano, S.A. de C.V., Casa de Bolsa.</p></div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/perfil.js"></script>
+</body>
+</html>

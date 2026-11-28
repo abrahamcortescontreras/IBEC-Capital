@@ -1,1040 +1,237 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IBEC Capital</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0A1628;
-    --navy-mid: #112240;
-    --navy-light: #1a3358;
-    --gold: #C9A84C;
-    --gold-light: #E2C97E;
-    --cream: #F7F5F0;
-    --white: #FFFFFF;
-    --gray: #8A94A6;
-    --gray-light: #C5CDD8;
-    --text: #2C3E50;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--navy);
-    color: var(--white);
-    overflow-x: hidden;
-  }
-
-  /* ── LANG TOGGLE ── */
-  .lang-bar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 3rem;
-    background: rgba(10,22,40,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-  }
-
-  .logo-nav {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-  }
-
-  .nav-right { display: flex; align-items: center; gap: 2rem; }
-
-  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-  .nav-links a {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--gray-light);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gold); }
-
-  .lang-toggle {
-    display: flex;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 20px;
-    overflow: hidden;
-    cursor: pointer;
-  }
-  .lang-btn {
-    padding: 0.35rem 0.9rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--gray);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    transition: all 0.25s;
-    font-family: 'Inter', sans-serif;
-  }
-  .lang-btn.active {
-    background: var(--gold);
-    color: var(--navy);
-  }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 3rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -30%;
-    right: -15%;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--white);
-    margin-bottom: 0.5rem;
-  }
-
-  .hero-title span { color: var(--gold); }
-
-  .hero-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
-    font-weight: 400;
-    color: var(--gray);
-    margin-bottom: 2.5rem;
-    font-style: italic;
-    letter-spacing: 0.01em;
-  }
-
-  .hero-desc {
-    max-width: 580px;
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--gray-light);
-    margin-bottom: 3rem;
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .stat-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.8rem;
-    font-weight: 500;
-    color: var(--gold);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.72rem;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .stat-divider {
-    width: 1px;
-    background: rgba(201,168,76,0.2);
-    align-self: stretch;
-  }
-
-  /* ── SECTIONS ── */
-  section {
-    padding: 6rem 3rem;
-  }
-
-  .section-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-  }
-
-  .section-body {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: var(--gray-light);
-    max-width: 640px;
-  }
-
-  /* ── ABOUT ── */
-  .about {
-    background: var(--navy-mid);
-    border-top: 1px solid rgba(201,168,76,0.1);
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: start;
-    margin-top: 3rem;
-  }
-
-  .about-block { }
-
-  .about-block h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--gold);
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  .about-block p {
-    font-size: 0.95rem;
-    line-height: 1.8;
-    color: var(--gray-light);
-  }
-
-  /* ── TEAM ── */
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .team-card {
-    background: var(--navy-mid);
-    border: 1px solid rgba(201,168,76,0.12);
-    border-radius: 4px;
-    padding: 2rem 1.5rem;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-
-  .team-card:hover {
-    border-color: rgba(201,168,76,0.4);
-    transform: translateY(-4px);
-  }
-
-  .team-initials {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--navy-light), var(--gold));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 1.2rem;
-  }
-
-  .team-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.3rem;
-  }
-
-  .team-role {
-    font-size: 0.75rem;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 0.8rem;
-  }
-
-  .team-desc {
-    font-size: 0.82rem;
-    line-height: 1.65;
-    color: var(--gray);
-  }
-
-  /* ── PORTFOLIOS ── */
-  .portfolios { background: var(--navy); }
-
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .portfolio-card {
-    background: var(--navy-mid);
-    border: 1px solid rgba(201,168,76,0.12);
-    border-radius: 4px;
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s;
-  }
-
-  .portfolio-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-  }
-
-  .portfolio-card.conservative::before { background: #4A90D9; }
-  .portfolio-card.growth::before { background: var(--gold); }
-  .portfolio-card.alt::before { background: #8B5CF6; }
-
-  .portfolio-card:hover { border-color: rgba(201,168,76,0.35); }
-
-  .portfolio-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .portfolio-card.conservative .portfolio-tag { color: #4A90D9; }
-  .portfolio-card.growth .portfolio-tag { color: var(--gold); }
-  .portfolio-card.alt .portfolio-tag { color: #8B5CF6; }
-
-  .portfolio-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.8rem;
-  }
-
-  .portfolio-desc {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    color: var(--gray);
-    margin-bottom: 1.5rem;
-  }
-
-  .portfolio-assets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .asset-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    padding: 0.25rem 0.6rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 3px;
-    color: var(--gray-light);
-    letter-spacing: 0.04em;
-  }
-
-  .portfolio-return {
-    margin-top: 1.5rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .return-label {
-    font-size: 0.72rem;
-    color: var(--gray);
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-  }
-
-  .return-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #4ade80;
-  }
-
-  /* ── WISHLIST ── */
-  .wishlist-section {
-    background: var(--navy-mid);
-    border-top: 1px solid rgba(201,168,76,0.1);
-  }
-
-  .wishlist-grid {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-    align-items: stretch;
-  }
-
-  .wishlist-item {
-    background: var(--navy-mid);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: 4px;
-    padding: 1.8rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    transition: background 0.25s, border-color 0.25s;
-    flex: 1;
-    min-width: 260px;
-  }
-
-  .wishlist-item:hover {
-    background: rgba(26,51,88,0.9);
-    border-color: rgba(201,168,76,0.4);
-  }
-
-  .wishlist-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1.2rem;
-  }
-
-  .wishlist-ticker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.3rem;
-    font-weight: 500;
-    color: var(--gold);
-    line-height: 1;
-  }
-
-  .wishlist-name {
-    font-size: 0.78rem;
-    color: var(--gray);
-    margin-top: 0.25rem;
-  }
-
-  .wishlist-sector {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem;
-    color: var(--navy);
-    background: var(--gold);
-    padding: 0.2rem 0.6rem;
-    border-radius: 3px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-weight: 600;
-    align-self: flex-start;
-  }
-
-  .wishlist-metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
-    margin-bottom: 1.2rem;
-    padding-bottom: 1.2rem;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .wm-item { display: flex; flex-direction: column; gap: 0.2rem; }
-
-  .wm-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
-    color: var(--gray);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .wm-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  .wishlist-thesis {
-    font-size: 0.82rem;
-    line-height: 1.6;
-    color: var(--gray-light);
-    font-style: italic;
-  }
-
-  .watchlist-note {
-    margin-top: 1.5rem;
-    font-size: 0.78rem;
-    color: var(--gray);
-    font-style: italic;
-  }
-
-  /* ── VISION ── */
-  .vision {
-    background: var(--navy);
-    border-top: 1px solid rgba(201,168,76,0.1);
-  }
-
-  .vision-card {
-    background: linear-gradient(135deg, var(--navy-mid) 0%, rgba(26,51,88,0.5) 100%);
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: 4px;
-    padding: 3rem;
-    margin-top: 3rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .vision-card::after {
-    content: '"';
-    position: absolute;
-    top: -1rem;
-    right: 2rem;
-    font-family: 'Playfair Display', serif;
-    font-size: 12rem;
-    color: rgba(201,168,76,0.05);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .vision-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.35rem;
-    line-height: 1.7;
-    color: var(--white);
-    max-width: 700px;
-    margin-bottom: 2rem;
-    font-style: italic;
-  }
-
-  .vision-milestones {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(201,168,76,0.12);
-  }
-
-  .milestone { }
-
-  .milestone-phase {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  .milestone-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.4rem;
-  }
-
-  .milestone-desc {
-    font-size: 0.82rem;
-    color: var(--gray);
-    line-height: 1.6;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: rgba(5,12,22,0.95);
-    border-top: 1px solid rgba(201,168,76,0.1);
-    padding: 2.5rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-  }
-
-  .footer-note {
-    font-size: 0.75rem;
-    color: var(--gray);
-    text-align: right;
-    line-height: 1.6;
-  }
-
-  /* ── DIVIDER ── */
-  .gold-line {
-    width: 48px;
-    height: 2px;
-    background: var(--gold);
-    margin: 1.5rem 0 2rem;
-  }
-
-  /* ── PRIVATE BADGE ── */
-  .private-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(201,168,76,0.1);
-    border: 1px solid rgba(201,168,76,0.25);
-    border-radius: 20px;
-    padding: 0.4rem 1rem;
-    font-size: 0.72rem;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .private-badge::before {
-    content: '●';
-    font-size: 0.5rem;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @media (max-width: 900px) {
-    .about-grid, .team-grid, .portfolio-grid, .vision-milestones { grid-template-columns: 1fr; }
-    .lang-bar { padding: 1rem 1.5rem; }
-    section { padding: 4rem 1.5rem; }
-    .hero { padding: 7rem 1.5rem 3rem; }
-    .nav-links { display: none; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-    .footer-note { text-align: center; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="t_home">IBEC Capital · Asesoría de inversiones con propósito</title>
+<meta name="description" content="IBEC Capital: asesoría de inversiones para la nueva generación del patrimonio en México. CDMX, Monterrey, Guadalajara y Cancún.">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="lang-bar">
-  <div class="logo-nav">IBEC CAPITAL</div>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
-      <li><a href="#team" data-en="Team" data-es="Equipo">Team</a></li>
-      <li><a href="#portfolios" data-en="Portfolios" data-es="Portafolios">Portfolios</a></li>
-      <li><a href="#vision" data-en="Vision" data-es="Visión">Vision</a></li>
-    </ul>
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
-    </div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="IBEC Capital"><img src="assets/logo/ibec-vela-horizontal-blanco.svg" alt="IBEC Capital"></a>
+    <button class="menu-btn" aria-label="Menú" aria-expanded="false">≡</button>
+    <nav class="nav">
+      <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
+      <a href="#metodologia" data-i18n="nav_method">Metodología</a>
+      <a href="#soluciones" data-i18n="nav_solutions">Soluciones</a>
+      <a href="#oficinas" data-i18n="nav_offices">Oficinas</a>
+      <a href="#zona-financiera">Zona Financiera</a>
+      <span class="langs" role="group" aria-label="Idioma · Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></span>
+      <a class="btn btn-blue btn-sm" href="perfil.html" data-i18n="nav_profile">Perfil de inversionista</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="private-badge" data-en="● Private · By invitation" data-es="● Privada · Solo por invitación">● Private · By invitation</div>
-  <div class="hero-eyebrow" data-en="Investment Boutique, Economics & Consulting" data-es="Inversiones Bursátiles, Economía y Consultoría">Investment Boutique, Economics & Consulting</div>
-  <h1 class="hero-title">IBEC<br><span>Capital</span></h1>
-  <p class="hero-subtitle" data-en="Coyoacán, Mexico City" data-es="Coyoacán, Ciudad de México">Coyoacán, Mexico City</p>
-  <p class="hero-desc" data-en="A boutique asset management firm founded by finance enthusiasts committed to disciplined portfolio construction, rigorous risk management, and delivering risk-adjusted returns across multiple mandates." data-es="Firma boutique de gestión de activos fundada por entusiastas de las finanzas, comprometidos con la construcción disciplinada de portafolios, la gestión rigurosa del riesgo y la generación de retornos ajustados al riesgo en múltiples mandatos.">
-    A boutique asset management firm founded by finance enthusiasts committed to disciplined portfolio construction, rigorous risk management, and delivering risk-adjusted returns across multiple mandates.
-  </p>
-  <div class="hero-stats">
-    <div class="stat">
-      <span class="stat-value">~$1M</span>
-      <span class="stat-label" data-en="MXN AUM" data-es="MXN bajo gestión">MXN AUM</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-value">3</span>
-      <span class="stat-label" data-en="Mandate types" data-es="Tipos de mandato">Mandate types</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-value">4</span>
-      <span class="stat-label" data-en="Partners" data-es="Socios">Partners</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-value">2021</span>
-      <span class="stat-label" data-en="Founded" data-es="Fundada">Founded</span>
+<main>
+<section class="hero">
+  <div class="bg" style="background-image:url('assets/img/cdmx-reforma-atardecer.jpg')"></div>
+  <div class="wrap">
+    <p class="kicker" data-i18n="hero_k">Asesoría de inversiones · CDMX · Monterrey · Guadalajara · Cancún</p>
+    <h1 data-i18n="hero_h">El patrimonio cambia de manos. La forma de invertirlo, también.</h1>
+    <p data-i18n="hero_p">Somos una oficina de asesoría patrimonial de nueva generación. Ayudamos a familias y profesionistas a darle a cada peso un propósito y un plazo, con la metodología Invierte con Propósito y los productos de GBM.</p>
+    <div class="ctas">
+      <a class="btn btn-blue arrow" href="perfil.html" data-i18n="cta_profile">Descubre tu perfil</a>
+      <a class="btn btn-ghost" href="#contacto" data-i18n="cta_talk">Agenda una conversación</a>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="section-eyebrow" data-en="Who we are" data-es="Quiénes somos">Who we are</div>
-  <h2 class="section-title" data-en="Built from conviction,<br>not convention." data-es="Construida desde la convicción,<br>no la convención.">Built from conviction,<br>not convention.</h2>
-  <div class="gold-line"></div>
-  <div class="about-grid">
-    <div class="about-block">
-      <h3 data-en="Our origin" data-es="Nuestro origen">Our origin</h3>
-      <p data-en="IBEC Capital was born from a university project by four friends who shared a passion for markets, portfolio theory, and financial education. After co-founding Zona Financiera — a financial literacy initiative that reached over 17,000 people across Mexico — the team took the next step: putting capital to work under a structured, disciplined framework." data-es="IBEC Capital nació de un proyecto universitario entre cuatro amigos unidos por la pasión por los mercados, la teoría de portafolios y la educación financiera. Tras co-fundar Zona Financiera —iniciativa de educación financiera que alcanzó a más de 17,000 personas en México— el equipo dio el siguiente paso: poner el capital a trabajar bajo un marco estructurado y disciplinado.">
-        IBEC Capital was born from a university project by four friends who shared a passion for markets, portfolio theory, and financial education. After co-founding Zona Financiera — a financial literacy initiative that reached over 17,000 people across Mexico — the team took the next step: putting capital to work under a structured, disciplined framework.
-      </p>
+<div class="dark strip">
+  <div class="wrap">
+    <div data-i18n="s1"><b>Propósito primero</b><span>Cada peso con un objetivo y un plazo</span></div>
+    <div data-i18n="s2"><b>Evidencia, no pronósticos</b><span>Diversificación y disciplina</span></div>
+    <div data-i18n="s3"><b>Respaldo institucional</b><span>Productos de GBM, casa de bolsa regulada</span></div>
+    <div data-i18n="s4"><b>Cuatro ciudades</b><span>CDMX (HQ), Monterrey, Guadalajara y Cancún</span></div>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="wrap grid-2">
+    <div>
+      <p class="kicker" data-i18n="ab_k">Nueva generación</p>
+      <div class="sec-head" style="margin-bottom:28px">
+        <h2 data-i18n="ab_h">Una generación que hereda, construye y decide</h2>
+        <p class="muted" data-i18n="ab_p">Heredar un patrimonio no es lo mismo que saber invertirlo. Cuando el dinero pasa de una generación a otra cambian los objetivos y aparecen preguntas nuevas: la universidad de los hijos, emprender, el retiro, cuidar a los padres. IBEC Capital nace para acompañar esa transición con un plan claro y un lenguaje cercano.</p>
+      </div>
+      <div class="grid-3" style="gap:24px">
+        <div class="pillar" data-i18n="p1"><span class="num">01</span><h3>Propósito antes que producto</h3><p class="muted">El plazo, la liquidez y el riesgo salen de tus metas, nunca al revés.</p></div>
+        <div class="pillar" data-i18n="p2"><span class="num">02</span><h3>Gestores de tu generación</h3><p class="muted">Un equipo joven, digital y certificado que habla tu idioma.</p></div>
+        <div class="pillar" data-i18n="p3"><span class="num">03</span><h3>Acompañamiento real</h3><p class="muted">Seguimiento periódico para no reaccionar al ruido del mercado.</p></div>
+      </div>
     </div>
-    <div class="about-block">
-      <h3 data-en="Our mission" data-es="Nuestra misión">Our mission</h3>
-      <p data-en="To design and manage bespoke portfolios for diverse risk profiles, optimising risk-adjusted returns through rigorous top-down macroeconomic analysis, fundamental research, and disciplined asset allocation. We currently manage capital for a select group of clients on a private basis, with plans to expand as our regulatory and professional credentials grow." data-es="Diseñar y gestionar portafolios a medida para diversos perfiles de riesgo, optimizando los retornos ajustados al riesgo a través de análisis macroeconómico top-down riguroso, investigación fundamental y asignación disciplinada de activos. Actualmente gestionamos capital para un grupo selecto de clientes de forma privada, con planes de expansión conforme crecen nuestras credenciales regulatorias y profesionales.">
-        To design and manage bespoke portfolios for diverse risk profiles, optimising risk-adjusted returns through rigorous top-down macroeconomic analysis, fundamental research, and disciplined asset allocation.
-      </p>
+    <div class="photo tall"><img src="assets/img/cdmx-bmv.jpg" alt="Bolsa Mexicana de Valores, Paseo de la Reforma" loading="lazy"><span class="cap">Paseo de la Reforma, CDMX</span></div>
+  </div>
+</section>
+
+<section id="metodologia" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Invierte con Propósito</p>
+      <h2 data-i18n="me_h">Primero el para qué. Luego el cuándo. Al final, el cómo.</h2>
+      <p class="muted" data-i18n="me_p">Ordenamos tu patrimonio por objetivos de corto, mediano y largo plazo. Así el dinero de tu tranquilidad no corre el mismo riesgo que el de tu retiro.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-i18n="st1"><span class="num">01 · La conversación</span><h3>Empezamos por conocerte</h3><p class="muted">Tus metas, tu flujo, tus deudas y tus prioridades. Nada de esto se deduce de un monto.</p></div>
+      <div class="step" data-i18n="st2"><span class="num">02 · Cada peso con un plazo</span><h3>Separamos por propósito</h3><p class="muted">El dinero se agrupa por lo que va a lograr y cuándo se va a usar.</p></div>
+      <div class="step" data-i18n="st3"><span class="num">03 · El portafolio</span><h3>Elegimos los vehículos</h3><p class="muted">Los fondos se eligen cuando ya están claros los objetivos y los plazos.</p></div>
+    </div>
+    <div class="buckets">
+      <div class="bucket" data-i18n="b1"><div class="label"><b>Corto plazo</b><span>Liquidez y fondo de reserva</span></div><div class="bar">Menos de 12 meses</div></div>
+      <div class="bucket" data-i18n="b2"><div class="label"><b>Mediano plazo</b><span>Diversificación</span></div><div class="bar">De 2 a 10 años</div></div>
+      <div class="bucket" data-i18n="b3"><div class="label"><b>Largo plazo</b><span>Crecimiento y retiro</span></div><div class="bar">Más de 10 años</div></div>
+    </div>
+    <p class="quote" data-i18n="quote">«No es solo sobre números: es alinear el dinero con lo que valoras y con la vida que quieres construir».</p>
+  </div>
+</section>
+
+<section id="soluciones" class="paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="so_k">Soluciones de asesoría</p>
+      <h2 data-i18n="so_h">Una modalidad para cada etapa de tu patrimonio</h2>
+      <p class="muted" data-i18n="so_p">Trabajamos con el menú de Asesoría Invierte con Propósito de GBM. La modalidad se elige según el monto que realmente vas a invertir.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card" data-i18n="c1"><span class="tag">Digital</span><h3>Digital Advisory</h3><p class="muted">A partir de</p><p class="price">$100 MXN</p><p class="muted small">Portafolio recomendado por objetivo, sin asesor asignado.</p><ul><li>Sin comisión de asesoría</li><li>Aplica el arancel del fondo</li></ul></div>
+      <div class="card" data-i18n="c2"><span class="tag">Patrimonial</span><h3>ICP Essentials</h3><p class="muted">A partir de</p><p class="price">$300,000 MXN</p><p class="muted small">Portafolio modelo de 3 pilares (Fondo de Reserva, Balance y Acciones) en MXN o USD.</p><ul><li>Mínimo de $100,000 por pilar</li><li>Comisión de asesoría + serie con arancel reducido</li></ul></div>
+      <div class="card" data-i18n="c3"><span class="tag">A la medida</span><h3>ICP Signature</h3><p class="muted">A partir de</p><p class="price">$1,000,000 MXN</p><p class="muted small">Portafolio a la medida con cuentas temáticas de acumulación o de distribución.</p><ul><li>Asesor patrimonial asignado</li><li>Comisión de asesoría, sin arancel de fondo</li></ul></div>
+    </div>
+    <p class="fine muted" style="margin-top:16px" data-i18n="so_fee">Comisión de asesoría de 1.35% a 0.67% anual según monto y antigüedad, más IVA cuando aplique. Fuente: GBM Advisory, «Asesoría patrimonial», montos y tarifas de referencia 2026 (material de Universidad GBM). Los términos definitivos constan en los documentos contractuales.</p>
+
+    <div class="sec-head" style="margin:80px 0 32px">
+      <p class="kicker" data-i18n="fu_k">Cuatro familias de fondos</p>
+      <h2 style="font-size:clamp(24px,2.6vw,32px)" data-i18n="fu_h">Con qué se construye cada propósito</h2>
+    </div>
+    <div class="grid-4">
+      <div class="fund" data-i18n="f1"><h4><span class="dot" style="background:#A1A1AA"></span>Liquidez</h4><p class="muted">Necesidades inmediatas y fondo de emergencia.</p><p><code>GBMGUBL</code></p></div>
+      <div class="fund" data-i18n="f2"><h4><span class="dot" style="background:#52525B"></span>Deuda</h4><p class="muted">Fondo de reserva y metas de corto y mediano plazo.</p><p><code>GBMF3 · GBMDINT</code></p></div>
+      <div class="fund" data-i18n="f3"><h4><span class="dot" style="background:#2B3E8C"></span>Multiactivo</h4><p class="muted">Bonos y acciones globales en un solo fondo, para metas de mediano plazo.</p><p><code>GMP · GMP+</code></p></div>
+      <div class="fund" data-i18n="f4"><h4><span class="dot" style="background:#2B59FF"></span>Renta variable</h4><p class="muted">Crecimiento de largo plazo y retiro.</p><p><code>GBMALFA · GBMTRV · GBMINT</code></p></div>
+    </div>
+    <p class="fine muted" style="margin-top:16px" data-i18n="fu_note">Ejemplos ilustrativos; no constituyen recomendación de compra. Cada fondo tiene condiciones de operación, liquidación y riesgo distintas: consulta prospectos y documentación en <a href="https://gbm.com/soluciones-de-inversion/fondos/" target="_blank" rel="noopener">los fondos de GBM</a>.</p>
+
+    <div class="grid-3" style="margin-top:48px">
+      <div class="card" data-i18n="x1"><h3>Protección</h3><p class="muted small">Seguros de vida y gastos médicos para que una contingencia no desarme el plan.</p></div>
+      <div class="card" data-i18n="x2"><h3>Aportación programada</h3><p class="muted small">Págate a ti primero: domiciliación mensual antes del gasto.</p></div>
+      <div class="card" data-i18n="x3"><h3>Retiro</h3><p class="muted small">Plan Personal de Retiro (PPR) para complementar tu AFORE con beneficios fiscales.</p></div>
     </div>
   </div>
 </section>
 
-<!-- TEAM -->
-<section id="team" style="background: var(--navy); border-top: 1px solid rgba(201,168,76,0.1);">
-  <div class="section-eyebrow" data-en="The team" data-es="El equipo">The team</div>
-  <h2 class="section-title" data-en="Four partners.<br>One framework." data-es="Cuatro socios.<br>Un solo marco.">Four partners.<br>One framework.</h2>
-  <div class="gold-line"></div>
-  <div class="team-grid">
-    <div class="team-card">
-      <div class="team-initials">AT</div>
-      <div class="team-name">Abel Toledo</div>
-      <div class="team-role" data-en="Partner · Research" data-es="Socio · Investigación">Partner · Research</div>
-      <p class="team-desc" data-en="Market research specialist focused on equity valuation and sector trend identification. Expertise in the mining industry — from exploration-stage companies to major producers. Co-founder of Zona Financiera." data-es="Especialista en investigación de mercado enfocado en valuación de empresas y detección de tendencias sectoriales. Expertise en la industria minera — desde empresas en etapa de exploración hasta grandes productores. Co-fundador de Zona Financiera.">Market research specialist focused on equity valuation and sector trend identification. Expertise in the mining industry — from exploration-stage companies to major producers. Co-founder of Zona Financiera.</p>
+<section id="presentacion" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="vi_k">Caso de estudio</p>
+      <h2 data-i18n="vi_h">Así se ve un plan con propósito</h2>
+      <p class="muted" data-i18n="vi_p">Presentación de una propuesta ilustrativa para una familia de Guadalajara: educación de los hijos, retiro, protección y las decisiones que tienen sobre la mesa. Caso ficticio con fines académicos.</p>
     </div>
-    <div class="team-card">
-      <div class="team-initials">AC</div>
-      <div class="team-name">Abraham Cortés</div>
-      <div class="team-role" data-en="Partner · Macro & Strategy" data-es="Socio · Macro y Estrategia">Partner · Macro & Strategy</div>
-      <p class="team-desc" data-en="Business Administration graduate (UANL, CENEVAL National Prize). Economics student at UNAM. CFA Level I Candidate. Former British Embassy intern with the DBT Inward Investment Team. Leads top-down macro research and portfolio strategy." data-es="Licenciado en Administración (UANL, Premio Nacional CENEVAL). Estudiante de Economía en la UNAM. Candidato CFA Nivel I. Ex becario de la Embajada Británica en el equipo DBT de Inversión Entrante. Lidera la investigación macro top-down y la estrategia de portafolio.">Business Administration graduate (UANL, CENEVAL National Prize). Economics student at UNAM. CFA Level I Candidate. Former British Embassy intern with the DBT Inward Investment Team. Leads top-down macro research and portfolio strategy.</p>
-    </div>
-    <div class="team-card">
-      <div class="team-initials">AM</div>
-      <div class="team-name">Andrei Mendoza</div>
-      <div class="team-role" data-en="Partner · Fundamental Analysis" data-es="Socio · Análisis Fundamental">Partner · Fundamental Analysis</div>
-      <p class="team-desc" data-en="Bottom-up fundamental analysis specialist. Focused on financial statement deep-dives, intrinsic valuation, and identifying mispriced opportunities at the company level. Co-founder of Zona Financiera." data-es="Especialista en análisis fundamental bottom-up. Enfocado en análisis profundo de estados financieros, valuación intrínseca e identificación de oportunidades mal valuadas a nivel empresa. Co-fundador de Zona Financiera.">Bottom-up fundamental analysis specialist. Focused on financial statement deep-dives, intrinsic valuation, and identifying mispriced opportunities at the company level. Co-founder of Zona Financiera.</p>
-    </div>
-    <div class="team-card">
-      <div class="team-initials">OT</div>
-      <div class="team-name">Oscar Torres</div>
-      <div class="team-role" data-en="Partner · Quant & Macro" data-es="Socio · Cuantitativo y Macro">Partner · Quant & Macro</div>
-      <p class="team-desc" data-en="CFA Level I Candidate. Focused on the macroeconomic impacts of monetary policy, fiscal cycles, and geopolitical shifts on asset prices. Develops quantitative methodologies for portfolio risk and scenario analysis." data-es="Candidato CFA Nivel I. Enfocado en los impactos macroeconómicos de la política monetaria, ciclos fiscales y cambios geopolíticos sobre los precios de activos. Desarrolla metodologías cuantitativas para riesgo de portafolio y análisis de escenarios.">CFA Level I Candidate. Focused on the macroeconomic impacts of monetary policy, fiscal cycles, and geopolitical shifts on asset prices. Develops quantitative methodologies for portfolio risk and scenario analysis.</p>
+    <div class="video" id="video-slot">
+      <div class="play" aria-hidden="true"></div>
+      <p data-i18n="vi_soon">Video en preparación</p>
+      <p class="muted fine" data-i18n="vi_soon2">Aquí se publicará la presentación del caso.</p>
     </div>
   </div>
 </section>
 
-<!-- PORTFOLIOS -->
-<section class="portfolios" id="portfolios">
-  <div class="section-eyebrow" data-en="Our mandates" data-es="Nuestros mandatos">Our mandates</div>
-  <h2 class="section-title" data-en="Three mandates.<br>Distinct risk profiles." data-es="Tres mandatos.<br>Perfiles de riesgo distintos.">Three mandates.<br>Distinct risk profiles.</h2>
-  <div class="gold-line"></div>
-  <p class="section-body" data-en="We tailor each mandate to the client's investment horizon, risk tolerance, and return objectives. Every portfolio is built on a top-down macro framework and rebalanced systematically." data-es="Adaptamos cada mandato al horizonte de inversión, tolerancia al riesgo y objetivos de retorno del cliente. Cada portafolio se construye sobre un marco macroeconómico top-down y se rebalancea sistemáticamente.">
-    We tailor each mandate to the client's investment horizon, risk tolerance, and return objectives.
-  </p>
-
-  <div class="portfolio-grid">
-    <!-- Conservative -->
-    <div class="portfolio-card conservative">
-      <div class="portfolio-tag" data-en="Mandate I" data-es="Mandato I">Mandate I</div>
-      <div class="portfolio-name" data-en="Conservative" data-es="Conservador">Conservative</div>
-      <p class="portfolio-desc" data-en="Capital preservation focus. Optimised fixed-income exposure with selective equity positioning. Suited for low-risk tolerance profiles." data-es="Enfoque en preservación de capital. Exposición optimizada a renta fija con posicionamiento selectivo en acciones. Adecuado para perfiles de bajo riesgo.">
-        Capital preservation focus. Optimised fixed-income exposure with selective equity positioning.
-      </p>
-      <div class="portfolio-assets">
-        <span class="asset-tag">CETES</span>
-        <span class="asset-tag">ETFs Renta Fija</span>
-        <span class="asset-tag">FIBRAS</span>
-        <span class="asset-tag">USD/MXN Hedge</span>
-      </div>
-      <div class="portfolio-return">
-        <span class="return-label" data-en="YoY Return" data-es="Retorno anual">YoY Return</span>
-        <span class="return-value">+10.5%</span>
-      </div>
+<section id="oficinas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="of_k">Presencia</p>
+      <h2 data-i18n="of_h">Donde se mueve el patrimonio de México</h2>
+      <p class="muted" data-i18n="of_p">Atención presencial en cuatro ciudades y digital en todo el país.</p>
     </div>
-
-    <!-- High Growth -->
-    <div class="portfolio-card growth">
-      <div class="portfolio-tag" data-en="Mandate II · Specialty" data-es="Mandato II · Especialidad">Mandate II · Specialty</div>
-      <div class="portfolio-name" data-en="High Growth" data-es="Alto Crecimiento">High Growth</div>
-      <p class="portfolio-desc" data-en="U.S. equity focus with top-down sector rotation. Our specialty mandate. Concentrated positions in high-conviction names across technology, energy, and financials." data-es="Enfoque en renta variable estadounidense con rotación sectorial top-down. Nuestro mandato de especialidad. Posiciones concentradas en nombres de alta convicción en tecnología, energía y finanzas.">
-        U.S. equity focus with top-down sector rotation. Our specialty mandate.
-      </p>
-      <div class="portfolio-assets">
-        <span class="asset-tag">NVDA</span>
-        <span class="asset-tag">MSFT</span>
-        <span class="asset-tag">AMZN</span>
-        <span class="asset-tag">GOOGL</span>
-        <span class="asset-tag">JPM</span>
-        <span class="asset-tag">XOM</span>
-      </div>
-      <div class="portfolio-return">
-        <span class="return-label" data-en="CAGR" data-es="TCAC">CAGR</span>
-        <span class="return-value">+45%</span>
-      </div>
+    <div class="grid-4 offices">
+      <div class="office"><div class="photo"><img src="assets/img/cdmx-angel-jacarandas.jpg" alt="Ángel de la Independencia y Paseo de la Reforma con jacarandas" loading="lazy"></div><p class="hq" style="margin-top:16px">HQ</p><h3 style="margin-top:2px" data-i18n="o1">Ciudad de México</h3><p class="muted">Paseo de la Reforma</p></div>
+      <div class="office"><div class="photo"><img src="assets/img/mty-torres-noche.jpg" alt="Torres de San Pedro Garza García de noche" loading="lazy"></div><h3>Monterrey</h3><p class="muted">San Pedro Garza García</p></div>
+      <div class="office"><div class="photo"><img src="assets/img/gdl-skyline-atardecer.jpg" alt="Skyline de Zapopan, Guadalajara, al atardecer" loading="lazy"></div><h3>Guadalajara</h3><p class="muted">Zona Andares</p></div>
+      <div class="office"><div class="photo"><img src="assets/img/cancun-marina-noche.jpg" alt="Marina de Cancún de noche" loading="lazy"></div><h3>Cancún</h3><p class="muted">Puerto Cancún</p></div>
     </div>
-
-    <!-- Alternatives -->
-    <div class="portfolio-card alt">
-      <div class="portfolio-tag" data-en="Mandate III" data-es="Mandato III">Mandate III</div>
-      <div class="portfolio-name" data-en="Alternatives" data-es="Alternativos">Alternatives</div>
-      <p class="portfolio-desc" data-en="Exposure to digital assets, derivatives, and structured notes. Designed for sophisticated investors comfortable with higher volatility and asymmetric return profiles." data-es="Exposición a activos digitales, derivados y notas estructuradas. Diseñado para inversores sofisticados con tolerancia a mayor volatilidad y perfiles de retorno asimétricos.">
-        Exposure to digital assets, derivatives, and structured notes.
-      </p>
-      <div class="portfolio-assets">
-        <span class="asset-tag">BTC</span>
-        <span class="asset-tag">ETH</span>
-        <span class="asset-tag">Futuros CME</span>
-        <span class="asset-tag">Notas Estructuradas</span>
-        <span class="asset-tag">Opciones</span>
-      </div>
-      <div class="portfolio-return">
-        <span class="return-label" data-en="Profile" data-es="Perfil">Profile</span>
-        <span class="return-value" style="font-size:0.85rem; color: #a78bfa;" data-en="High risk / High reward" data-es="Alto riesgo / Alta recompensa">High risk / High reward</span>
-      </div>
-    </div>
+    <p class="fine muted" style="margin-top:18px" data-i18n="of_note">Ubicaciones ilustrativas de una oficina simulada con fines académicos.</p>
   </div>
 </section>
 
-<!-- WISHLIST -->
-<section class="wishlist-section">
-  <div class="section-eyebrow" data-en="On our radar" data-es="En nuestro radar">On our radar</div>
-  <h2 class="section-title" data-en="Watchlist" data-es="Lista de seguimiento">Watchlist</h2>
-  <div class="gold-line"></div>
-  <p class="section-body" data-en="High-conviction names under active research for potential inclusion in our mandates." data-es="Nombres de alta convicción bajo investigación activa para posible inclusión en nuestros mandatos.">High-conviction names under active research for potential inclusion in our mandates.</p>
-  <div class="wishlist-grid">
-
-    <!-- AVGO -->
-    <div class="wishlist-item">
-      <div class="wishlist-header">
+<section id="equipo" class="paper">
+  <div class="wrap grid-2">
+    <div>
+      <p class="kicker" data-i18n="te_k">Equipo</p>
+      <div class="sec-head" style="margin-bottom:30px"><h2 data-i18n="te_h">Gestores jóvenes, formación rigurosa</h2>
+      <p class="muted" data-i18n="te_p">Preparación técnica, certificaciones en curso y una forma de comunicar las finanzas pensada para la nueva generación de inversionistas.</p></div>
+      <div class="person">
+        <div class="pfp"><img src="assets/img/abraham-perfil.jpg" alt="Abraham Cortes"></div>
         <div>
-          <div class="wishlist-ticker">AVGO</div>
-          <div class="wishlist-name">Broadcom Inc.</div>
-        </div>
-        <span class="wishlist-sector" data-en="Semis / AI" data-es="Semis / IA">Semis / AI</span>
-      </div>
-      <div class="wishlist-metrics">
-        <div class="wm-item">
-          <span class="wm-label">P/E (TTM)</span>
-          <span class="wm-value">63.4x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">Fwd P/E</span>
-          <span class="wm-value">20.3x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">EV/EBITDA</span>
-          <span class="wm-value">45.5x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">AI Rev. YoY</span>
-          <span class="wm-value">+77%</span>
+          <h3 style="font-size:22px">Abraham Cortes</h3>
+          <p class="muted" data-i18n="te_bio">Fundador de IBEC Capital y creador de Zona Financiera. Estudió en la Universidad Nacional Autónoma de México (UNAM) y en la Universidad Autónoma de Nuevo León (UANL). Candidato a la certificación AMIB Figura III, serie 210, en preparación con Universidad GBM.</p>
+          <div class="links">
+            <a class="btn btn-line btn-sm" href="https://www.linkedin.com/in/abraham-cortes-" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-line btn-sm" href="https://credentials.cfainstitute.org/8b50f178-d701-4e40-aea6-08f4c0436f86#acc.uUxw2sdZ" target="_blank" rel="noopener" data-i18n="te_cfa">Certificado CFA Foundations</a>
+          </div>
         </div>
       </div>
-      <p class="wishlist-thesis" data-en="Dominant AI ASIC supplier with VMware integration driving recurring revenue. Forward multiple compresses significantly as AI hyperscaler capex accelerates." data-es="Proveedor dominante de ASICs para IA con la integración de VMware impulsando ingresos recurrentes. El múltiplo forward se comprime significativamente conforme el capex de los hyperscalers de IA se acelera.">Dominant AI ASIC supplier with VMware integration driving recurring revenue. Forward multiple compresses significantly as AI hyperscaler capex accelerates.</p>
     </div>
-
-    <!-- EQNR -->
-    <div class="wishlist-item">
-      <div class="wishlist-header">
-        <div>
-          <div class="wishlist-ticker">EQNR</div>
-          <div class="wishlist-name">Equinor ASA</div>
-        </div>
-        <span class="wishlist-sector" data-en="Energy" data-es="Energía">Energy</span>
-      </div>
-      <div class="wishlist-metrics">
-        <div class="wm-item">
-          <span class="wm-label">P/E (TTM)</span>
-          <span class="wm-value">10.1x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">Fwd P/E</span>
-          <span class="wm-value">8.3x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">EV/EBITDA</span>
-          <span class="wm-value">3.1x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">Beta</span>
-          <span class="wm-value">−0.67</span>
-        </div>
-      </div>
-      <p class="wishlist-thesis" data-en="Norwegian integrated energy major trading at deep discount to peers. Negative beta offers portfolio hedge; offshore wind expansion and aggressive buyback program provide asymmetric upside." data-es="Gran empresa energética noruega integrada operando con descuento significativo frente a sus pares. Beta negativo ofrece cobertura de portafolio; expansión en eólica marina y agresivo programa de recompras ofrecen potencial asimétrico.">Norwegian integrated energy major trading at deep discount to peers. Negative beta offers portfolio hedge; offshore wind expansion and aggressive buyback program provide asymmetric upside.</p>
+    <div class="photo tall collage only-es">
+      <div class="half"><img src="assets/img/cdmx-unam-noche.jpg" alt="Biblioteca Central de Ciudad Universitaria, UNAM, de noche" loading="lazy"><span class="cap">UNAM · CDMX</span></div>
+      <div class="half"><img src="assets/img/uanl.jpg" alt="Universidad Autónoma de Nuevo León" loading="lazy"><span class="cap">UANL · Monterrey</span></div>
     </div>
-
-    <!-- WTW -->
-    <div class="wishlist-item">
-      <div class="wishlist-header">
-        <div>
-          <div class="wishlist-ticker">WTW</div>
-          <div class="wishlist-name">Willis Towers Watson</div>
-        </div>
-        <span class="wishlist-sector" data-en="Financials" data-es="Financiero">Financials</span>
-      </div>
-      <div class="wishlist-metrics">
-        <div class="wm-item">
-          <span class="wm-label">P/E (TTM)</span>
-          <span class="wm-value">17.9x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">Fwd P/E</span>
-          <span class="wm-value">14.8x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">EV/EBITDA</span>
-          <span class="wm-value">11.9x</span>
-        </div>
-        <div class="wm-item">
-          <span class="wm-label">vs. 10Y Med.</span>
-          <span class="wm-value">−31%</span>
-        </div>
-      </div>
-      <p class="wishlist-thesis" data-en="Global risk advisory leader trading 31% below its 10-year EV/EBITDA median. Margin expansion from transformation program and steady fee-based revenue make it a quality compounder at value pricing." data-es="Líder global en consultoría de riesgos operando un 31% por debajo de su mediana de EV/EBITDA de 10 años. La expansión de márgenes del programa de transformación y los ingresos estables basados en comisiones lo convierten en un compounder de calidad a precio de valor.">Global risk advisory leader trading 31% below its 10-year EV/EBITDA median. Margin expansion from transformation program and steady fee-based revenue make it a quality compounder at value pricing.</p>
-    </div>
-
+    <div class="photo tall only-en"><img src="assets/img/skku.jpg" alt="Sungkyunkwan University (SKKU), Seoul" loading="lazy"><span class="cap">SKKU · Seoul</span></div>
   </div>
-  <p class="watchlist-note" data-en="* Metrics sourced from public filings as of Aug 2026. Watchlist reflects research interest only — not a solicitation or investment recommendation." data-es="* Métricas obtenidas de reportes públicos a agosto 2026. La lista refleja únicamente interés de investigación — no constituye solicitud ni recomendación de inversión.">* Metrics sourced from public filings as of Aug 2026. Watchlist reflects research interest only — not a solicitation or investment recommendation.</p>
 </section>
 
-<!-- VISION -->
-<section class="vision" id="vision">
-  <div class="section-eyebrow" data-en="Where we're going" data-es="Hacia dónde vamos">Where we're going</div>
-  <h2 class="section-title" data-en="From boutique to<br>registered fund manager." data-es="De boutique a<br>gestora de fondos registrada.">From boutique to<br>registered fund manager.</h2>
-  <div class="gold-line"></div>
-  <div class="vision-card">
-    <p class="vision-text" data-en="IBEC Capital currently operates as a private firm managing capital for a select group of clients. Through ongoing professional certifications in finance and investment management, we are building the regulatory and technical foundation to open as a licensed fund manager for the broader investing public." data-es="IBEC Capital opera actualmente como una firma privada que gestiona capital para un grupo selecto de clientes. A través de certificaciones profesionales continuas en finanzas y gestión de inversiones, estamos construyendo la base regulatoria y técnica para abrirse como gestora de fondos autorizada para el público inversionista en general.">
-      IBEC Capital currently operates as a private firm managing capital for a select group of clients. Through ongoing professional certifications in finance and investment management, we are building the regulatory and technical foundation to open as a licensed fund manager for the broader investing public.
-    </p>
-    <div class="vision-milestones">
-      <div class="milestone">
-        <div class="milestone-phase" data-en="Phase I · Now" data-es="Fase I · Ahora">Phase I · Now</div>
-        <div class="milestone-title" data-en="Private Management" data-es="Gestión Privada">Private Management</div>
-        <p class="milestone-desc" data-en="Managing capital for friends and close associates. Building track record across three mandate types." data-es="Gestionando capital para amigos y asociados cercanos. Construyendo historial en tres tipos de mandato.">Managing capital for friends and close associates. Building track record across three mandate types.</p>
-      </div>
-      <div class="milestone">
-        <div class="milestone-phase" data-en="Phase II · Near term" data-es="Fase II · Próximo plazo">Phase II · Near term</div>
-        <div class="milestone-title" data-en="Certifications & Compliance" data-es="Certificaciones y Cumplimiento">Certifications & Compliance</div>
-        <p class="milestone-desc" data-en="Completing CFA, Series 65 equivalents, and CNBV regulatory requirements to formalise operations." data-es="Completar CFA, equivalentes Series 65 y requisitos regulatorios de la CNBV para formalizar operaciones.">Completing CFA and CNBV regulatory requirements to formalise operations.</p>
-      </div>
-      <div class="milestone">
-        <div class="milestone-phase" data-en="Phase III · Long term" data-es="Fase III · Largo plazo">Phase III · Long term</div>
-        <div class="milestone-title" data-en="Licensed Fund Manager" data-es="Gestora de Fondos Registrada">Licensed Fund Manager</div>
-        <p class="milestone-desc" data-en="Open to the investing public as a fully regulated asset management firm. Expanding mandates and client base." data-es="Apertura al público inversionista como firma de gestión de activos totalmente regulada. Expansión de mandatos y base de clientes.">Open to the investing public as a fully regulated asset management firm.</p>
-      </div>
+<section id="zona-financiera" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="zf_k">Educación financiera</p>
+      <h2>Zona Financiera</h2>
+      <p class="muted" data-i18n="zf_p">Nuestro proyecto de contenido: mercados, inversión y finanzas personales explicados sin rodeos para la nueva generación.</p>
+      <div class="links"><a class="btn btn-blue btn-sm arrow" href="https://www.instagram.com/_zona_financiera_/" target="_blank" rel="noopener" data-i18n="zf_cta">Síguenos en Instagram</a></div>
+    </div>
+    <div class="ig-grid">
+      <div class="ig-col"><p class="ig-label" data-i18n="zf1"><b>Noticias de la semana</b><span>Lo que movió a los mercados, en un minuto.</span></p><div class="ig-embed" data-post="https://www.instagram.com/p/DfI_-OFjOh5/"></div></div>
+      <div class="ig-col"><p class="ig-label" data-i18n="zf2"><b>Conceptos básicos</b><span>Finanzas explicadas desde cero.</span></p><div class="ig-embed" data-post="https://www.instagram.com/p/De4tZPjEfo2/"></div></div>
+      <div class="ig-col"><p class="ig-label" data-i18n="zf3"><b>Tesis de mercado</b><span>Nuestro research económico y financiero, resumido en un reel.</span></p><div class="ig-embed" data-post="https://www.instagram.com/p/DfclnakEZlg/"></div></div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section id="contacto" class="cta">
+  <div class="wrap">
+    <p class="kicker" data-i18n="ct_k">Empieza hoy</p>
+    <h2 data-i18n="ct_h">¿Listo para darle propósito a tu dinero?</h2>
+    <p class="muted" style="max-width:560px;margin:0 auto 30px" data-i18n="ct_p">Descubre tu perfil de inversionista en minutos o escríbenos para agendar una primera conversación.</p>
+    <div class="ctas">
+      <a class="btn btn-blue arrow" href="perfil.html" data-i18n="ct_test">Hacer el test de perfil</a>
+      <a class="btn btn-line" href="mailto:abrahamcortescontreras@gmail.com" data-i18n="ct_mail">Escríbenos</a>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <div class="footer-logo">IBEC CAPITAL</div>
-  <div class="footer-note">
-    <span data-en="Coyoacán, Mexico City · Private · Est. 2021" data-es="Coyoacán, Ciudad de México · Privada · Est. 2021">Coyoacán, Mexico City · Private · Est. 2021</span><br>
-    <span data-en="This site is for informational purposes only and does not constitute an offer or solicitation." data-es="Este sitio es solo informativo y no constituye una oferta ni solicitud de inversión.">This site is for informational purposes only and does not constitute an offer or solicitation.</span>
+  <div class="wrap">
+    <div class="top">
+      <div><a class="logo" href="index.html"><img src="assets/logo/ibec-vela-apilado-blanco.svg" alt="IBEC Capital"></a>
+        <p class="fine" style="margin-top:18px;max-width:320px">Inversiones, Bolsa y Economía Consultores · Investment, Business Economics Consulting.</p></div>
+      <div><h4>IBEC Capital</h4><ul>
+        <li><a href="#metodologia" data-i18n="nav_method">Metodología</a></li><li><a href="#soluciones" data-i18n="nav_solutions">Soluciones</a></li><li><a href="#oficinas" data-i18n="nav_offices">Oficinas</a></li><li><a href="perfil.html" data-i18n="nav_profile">Perfil de inversionista</a></li><li><a href="perfil.html#privacidad" data-i18n="ft_privacy">Aviso de privacidad</a></li></ul></div>
+      <div><h4 data-i18n="ft_links">Enlaces</h4><ul>
+        <li><a href="https://www.linkedin.com/in/abraham-cortes-" target="_blank" rel="noopener">LinkedIn Abraham Cortes</a></li>
+        <li><a href="https://www.instagram.com/_zona_financiera_/" target="_blank" rel="noopener">Instagram @_zona_financiera_</a></li>
+        <li><a href="https://www.instagram.com/gbmplus_/" target="_blank" rel="noopener">Instagram @gbmplus_</a></li>
+        <li><a href="https://gbm.com/soluciones-de-inversion/fondos/" target="_blank" rel="noopener" data-i18n="ft_funds">Fondos GBM</a></li>
+        <li><a href="https://gbm.com/media/the-idea/" target="_blank" rel="noopener">The Idea GBM</a></li></ul></div>
+    </div>
+    <div class="legal fine" data-i18n="legal">
+      <p>Simulación ilustrativa, no nominativa. IBEC Capital es una oficina simulada, elaborada como proyecto académico de la ruta de formación de Universidad GBM. Este sitio no es un sitio oficial de GBM.</p>
+      <p>El contenido es informativo y educativo; no constituye oferta, asesoría ni recomendación de inversión, fiscal o legal. Los rendimientos pasados no garantizan resultados futuros. Toda estimación se basa en supuestos. Los productos de inversión mencionados son ofrecidos por Grupo Bursátil Mexicano, S.A. de C.V., Casa de Bolsa; los términos definitivos constan en los documentos contractuales.</p>
+      <p>Fotografías de CDMX, Monterrey y Cancún: archivo propio.</p>
+    </div>
   </div>
 </footer>
 
-<script>
-  const translations = {
-    en: {
-      'Investment Boutique, Economics & Consulting': 'Investment Boutique, Economics & Consulting',
-      'Coyoacán, Mexico City': 'Coyoacán, Mexico City',
-    },
-    es: {}
-  };
-
-  function setLang(lang) {
-    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-      const text = el.getAttribute('data-' + lang);
-      if (text) {
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-          el.placeholder = text;
-        } else {
-          el.innerHTML = text;
-        }
-      }
-    });
-
-    // nav links
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      const t = a.getAttribute('data-' + lang);
-      if (t) a.textContent = t;
-    });
-
-    localStorage.setItem('ibec-lang', lang);
-  }
-
-  // Init
-  const saved = localStorage.getItem('ibec-lang') || 'en';
-  setLang(saved);
-
-  // Smooth scroll offset for fixed nav
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
-      }
-    });
-  });
-
-  // Fade-in on scroll
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.team-card, .portfolio-card, .wishlist-item, .milestone').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
-  });
-</script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

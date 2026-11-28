@@ -1,0 +1,6 @@
+Poppins (Light y SemiBold)
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+
+Esta tipografía se distribuye bajo la SIL Open Font License, versión 1.1.
+Texto completo de la licencia: https://openfontlicense.org/open-font-license-official-text/
+Fuente de los archivos: https://github.com/google/fonts/tree/main/ofl/poppins
