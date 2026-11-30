@@ -1,6 +1,6 @@
 // ===== CONFIGURACIÓN EDITABLE =====
 // ID del video de YouTube (listado). Ej.: para https://youtu.be/AbC123xyz pon "AbC123xyz".
-const VIDEO_ID = "";
+const VIDEO_ID = "2Xfik1Szqic";
 // Las publicaciones de Zona Financiera se cambian en index.html (atributo data-post).
 // ==================================
 
